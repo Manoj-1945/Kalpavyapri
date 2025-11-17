@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Sparkles } from "lucide-react";
 
 export default function Navbar() {
+  const [, navigate] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   return (
@@ -35,13 +37,13 @@ export default function Navbar() {
             <Button 
               variant="ghost"
               data-testid="button-login"
-              onClick={() => console.log('Login clicked')}
+              onClick={() => navigate("/login")}
             >
               Log In
             </Button>
             <Button 
               data-testid="button-signup"
-              onClick={() => console.log('Sign Up clicked')}
+              onClick={() => navigate("/register")}
             >
               Sign Up
             </Button>
@@ -64,8 +66,8 @@ export default function Navbar() {
               <a href="#pricing" className="text-sm font-medium">Pricing</a>
               <a href="#contact" className="text-sm font-medium">Contact</a>
               <div className="flex flex-col gap-2 pt-4 border-t">
-                <Button variant="ghost" className="w-full justify-start">Log In</Button>
-                <Button className="w-full justify-start">Sign Up</Button>
+                <Button variant="ghost" className="w-full justify-start" onClick={() => navigate("/login")}>Log In</Button>
+                <Button className="w-full justify-start" onClick={() => navigate("/register")}>Sign Up</Button>
               </div>
             </div>
           </div>

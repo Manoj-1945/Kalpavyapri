@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 import heroImage from "@assets/generated_images/Hero_warehouse_business_scene_4c6c7938.png";
 
 export default function Hero() {
+  const [, navigate] = useLocation();
+  
   return (
     <section className="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
       <div 
@@ -25,7 +28,7 @@ export default function Hero() {
               size="lg" 
               className="text-lg px-8"
               data-testid="button-start-selling"
-              onClick={() => console.log('Start Selling clicked')}
+              onClick={() => navigate("/register")}
             >
               Start Selling
             </Button>
@@ -34,7 +37,7 @@ export default function Hero() {
               variant="outline" 
               className="text-lg px-8 backdrop-blur-md bg-white/10 border-white/30 text-white hover:bg-white/20"
               data-testid="button-start-buying"
-              onClick={() => console.log('Start Buying clicked')}
+              onClick={() => navigate("/register")}
             >
               Start Buying
             </Button>
